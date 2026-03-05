@@ -10,7 +10,7 @@ st.set_page_config(page_title="Predicție Cancer Pulmonar", layout="wide")
 try:
     model = pickle.load(open('lung_cancer_model.sav', 'rb'))
 except FileNotFoundError:
-    st.error("❌ Eroare: Nu găsesc 'lung_cancer_model.sav'. Rulează întâi train.py!")
+    st.error(" Eroare: Nu găsesc 'lung_cancer_model.sav'. Rulează întâi train.py!")
     st.stop()
 
 
@@ -162,7 +162,7 @@ def main():
             st.warning("Recomandare: Consultați urgent un medic pneumolog pentru investigații detaliate.")
         else:
             st.success(f"🟢 RISC SCĂZUT")
-            st.write(f"Probabilitate estimată: **{probability[0][0] * 100:.1f}%** (Siguranță)")
+            st.write(f"Probabilitate estimată: **{probability[0][0] * 100:.1f}%**")
             st.info("Recomandare: Mențineți un stil de viață sănătos și monitorizați anual starea de sănătate.")
 
 
